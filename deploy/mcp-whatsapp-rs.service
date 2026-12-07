@@ -1,0 +1,18 @@
+[Unit]
+Description=mcp-whatsapp-rs Read-Only Silent-Reader WhatsApp Collector
+Documentation=https://github.com/ridloabelian/mcp-whatsapp-rs
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/home/ridlo/.local/bin/mcp-whatsapp-rs daemon
+Restart=on-failure
+RestartSec=10
+RestartPreventExitStatus=2
+UMask=0077
+NoNewPrivileges=true
+Environment=RUST_LOG=info
+
+[Install]
+WantedBy=default.target
