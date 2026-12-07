@@ -1,4 +1,14 @@
+<p align="center">
+  <img src="./docs/banner.png" alt="mcp-whatsapp-rs — Read-Only Silent-Reader WhatsApp Collector & MCP Server in Rust" width="100%" />
+</p>
+
 # mcp-whatsapp-rs
+
+[![CI](https://github.com/ridloabelian/mcp-whatsapp-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/ridloabelian/mcp-whatsapp-rs/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+[![Rust 1.95+](https://img.shields.io/badge/Rust-1.95%2B-ea580c.svg?logo=rust&logoColor=white)](https://www.rust-lang.org/)
+[![MCP: 10 Read-Only Tools](https://img.shields.io/badge/MCP-10_Read--Only_Tools-0284c7.svg)](#10-read-only-mcp-tools)
+[![Silent Reader](https://img.shields.io/badge/Write_Surface-Zero-25d366.svg)](#silent-reader--security-guarantees)
 
 Single-binary, **100% read-only silent-reader** WhatsApp collector daemon and **Model Context Protocol (MCP)** server written in Rust (`whatsapp-rust` + `rmcp` + `rusqlite` WAL/FTS5).
 
@@ -8,17 +18,9 @@ Built specifically for **24/7 passive message archiving & personal recap/triage*
 
 ## Architecture
 
-```text
-WhatsApp Multi-Device (QR / Pair Code)
-   │
-   ▼  (PresencePolicy::Manual, zero outbound send/mark_read calls)
-mcp-whatsapp-rs daemon (systemd --user, 24/7)
-   ├── session.db  (whatsapp-rust Signal/Noise session, exclusive lock)
-   └── archive.db  (SQLite WAL + FTS5 archive, chmod 0600)
-          ▲
-          │  SQLITE_OPEN_READ_ONLY (concurrent-safe, zero network calls)
-mcp-whatsapp-rs mcp (stdio MCP server, 10 read-only tools)
-```
+<p align="center">
+  <img src="./docs/architecture.png" alt="mcp-whatsapp-rs Split-Process Silent-Reader Architecture" width="100%" />
+</p>
 
 Why split **`daemon`** and **`mcp`** inside one binary?
 1. **No single-session lock conflict:** Multiple AI sessions (Antigravity, Claude, Codex, CLI) can query `archive.db` concurrently via WAL mode while a single `daemon` maintains the WhatsApp socket.
