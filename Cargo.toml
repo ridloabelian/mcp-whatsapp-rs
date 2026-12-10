@@ -4,6 +4,8 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.95"
 license = "MIT"
+readme = "README.md"
+repository = "https://github.com/ridloabelian/mcp-whatsapp-rs"
 description = "Read-only silent-reader WhatsApp collector daemon and MCP server in Rust (whatsapp-rust + rmcp + SQLite FTS5)"
 
 [dependencies]

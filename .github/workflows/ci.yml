@@ -4,6 +4,7 @@ on:
   push:
     branches: [main, master]
   pull_request:
+  workflow_dispatch:
 
 env:
   CARGO_TERM_COLOR: always
@@ -17,6 +18,11 @@ jobs:
         with:
           components: rustfmt, clippy
       - uses: Swatinem/rust-cache@v2
+      - name: Check zero todo!/unimplemented! stubs
+        run: |
+          if grep -rn --include="*.rs" -E "todo!|unimplemented!" src/ tests/; then
+            exit 1
+          fi
       - name: Check formatting
         run: cargo fmt --check
       - name: Run clippy
